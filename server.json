@@ -5,10 +5,10 @@
   "description": "A home for the pages your AI agent makes: private drafts, versions, share when you choose.",
   "websiteUrl": "https://huoye.app",
   "repository": {
-    "url": "https://github.com/knightlingh/huoye-agents",
+    "url": "https://github.com/huoyeapp/huoye-agents",
     "source": "github"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "remotes": [
     {
       "type": "streamable-http",

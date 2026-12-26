@@ -19,12 +19,12 @@ This repository holds the setup for each agent: the Claude Code plugin, the Gemi
 | Agent | How |
 |---|---|
 | **Claude** (claude.ai, Desktop, mobile) | Settings → Connectors → **Add custom connector** → URL `https://app.huoye.app/mcp` → sign in |
-| **Claude Code** | `/plugin marketplace add knightlingh/huoye-agents`, then `/plugin install huoye@huoye`. Or just the server: `claude mcp add --transport http -s user huoye https://app.huoye.app/mcp`, then `/mcp` to sign in |
+| **Claude Code** | `/plugin marketplace add huoyeapp/huoye-agents`, then `/plugin install huoye@huoye`. Or just the server: `claude mcp add --transport http -s user huoye https://app.huoye.app/mcp`, then `/mcp` to sign in |
 | **ChatGPT** (web) | Plugins → **+** → **Add custom MCP server** → `https://app.huoye.app/mcp` → sign in. Writing pages needs a plan whose custom MCP allows write tools |
 | **OpenAI Codex** | `codex mcp add huoye --url https://app.huoye.app/mcp`, then `codex mcp login huoye` |
 | **Cursor** | [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=huoye&config=eyJ1cmwiOiJodHRwczovL2FwcC5odW95ZS5hcHAvbWNwIn0=), or in `~/.cursor/mcp.json`: `{"mcpServers": {"huoye": {"url": "https://app.huoye.app/mcp"}}}` |
 | **VS Code + Copilot** | [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=huoye&config=%7B%22name%22%3A%22huoye%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//app.huoye.app/mcp%22%7D), or Command Palette → **MCP: Add Server** → HTTP → `https://app.huoye.app/mcp` |
-| **Gemini CLI** | `gemini extensions install https://github.com/knightlingh/huoye-agents`, or `gemini mcp add --transport http huoye https://app.huoye.app/mcp` then `/mcp auth huoye` |
+| **Gemini CLI** | `gemini extensions install https://github.com/huoyeapp/huoye-agents`, or `gemini mcp add --transport http huoye https://app.huoye.app/mcp` then `/mcp auth huoye` |
 | **Antigravity** | `~/.gemini/config/mcp_config.json`: `{"mcpServers": {"huoye": {"serverUrl": "https://app.huoye.app/mcp"}}}` |
 | **Any agent with a shell** | `npx huoye login` (opens an approval page), then `npx huoye deploy ./site --slug my-page --title "My page"` |
 | **Any agent that can read a URL** | Point it at [app.huoye.app/SKILL.md](https://app.huoye.app/SKILL.md): it explains everything, including signing in over HTTP |

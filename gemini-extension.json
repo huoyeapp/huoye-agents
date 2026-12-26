@@ -1,6 +1,6 @@
 {
   "name": "huoye",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Make, update and share pages in your Huoye workspace. Drafts stay private until you ask to publish.",
   "mcpServers": {
     "huoye": {
