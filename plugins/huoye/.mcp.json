@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "huoye": {
+      "type": "http",
+      "url": "https://app.huoye.app/mcp"
+    }
+  }
+}

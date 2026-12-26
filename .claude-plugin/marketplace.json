@@ -1,0 +1,19 @@
+{
+  "name": "huoye",
+  "description": "Huoye: a home for the pages your AI agent makes. Private until you share.",
+  "owner": {
+    "name": "HUOYE LLC",
+    "email": "support@huoye.app",
+    "url": "https://huoye.app"
+  },
+  "plugins": [
+    {
+      "name": "huoye",
+      "source": "./plugins/huoye",
+      "description": "Make, update and share pages in your Huoye workspace from Claude Code. Drafts stay private until you ask to publish."
+    }
+  ],
+  "metadata": {
+    "description": "Huoye: a home for the pages your AI agent makes. Private until you share."
+  }
+}

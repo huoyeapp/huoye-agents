@@ -1,0 +1,21 @@
+{
+  "name": "huoye",
+  "version": "0.1.0",
+  "description": "Make, update and share pages in your Huoye workspace. One HTML file is a whole page or app; drafts stay private until you ask to publish.",
+  "author": {
+    "name": "HUOYE LLC",
+    "email": "support@huoye.app",
+    "url": "https://huoye.app"
+  },
+  "homepage": "https://huoye.app",
+  "repository": "https://github.com/knightlingh/huoye-agents",
+  "license": "MIT",
+  "keywords": [
+    "pages",
+    "publish",
+    "html",
+    "share",
+    "mcp",
+    "hosting"
+  ]
+}

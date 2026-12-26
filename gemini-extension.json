@@ -1,0 +1,11 @@
+{
+  "name": "huoye",
+  "version": "0.1.0",
+  "description": "Make, update and share pages in your Huoye workspace. Drafts stay private until you ask to publish.",
+  "mcpServers": {
+    "huoye": {
+      "httpUrl": "https://app.huoye.app/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
