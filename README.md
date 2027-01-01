@@ -5,7 +5,7 @@ Save the page you made in chat, preview it privately and come back to the same a
 ## Save your first page
 
 1. Connect the agent you already use from the table below. The server URL is `https://app.huoye.app/mcp`. Sign in or create your Huoye account in the browser.
-2. Check the workspace and permissions. Draft access includes reading pages, analytics and form responses and managing drafts, versions and forms. Leave publishing and access to connected data off. Never paste a token into chat.
+2. Check the workspace and permissions. Read access covers pages, analytics and form responses. Write access lets an agent edit drafts, manage versions and form notifications, and delete pages through the API. Leave publishing and access to connected data off. Never paste a token into chat.
 3. Ask “Make a dinner bill splitter with a 15% tip option. Save it privately as Dinner Split in Huoye and show me the preview.”
 4. Test it. Ask “Add a 20% option to that same page. Keep it private.” A preview link lasts one hour. Anyone with it can view that draft during that time.
 5. Open the dashboard link, review the latest draft, then choose **Publish publicly** when ready. The permanent public address is separate from the preview. A later draft keeps the live version in place until you publish changes.
