@@ -1,0 +1,11 @@
+{
+  "name": "huoye",
+  "owner": { "name": "HUOYE LLC", "email": "support@huoye.app" },
+  "plugins": [
+    {
+      "name": "huoye",
+      "source": "plugins/huoye",
+      "description": "Save and revise private web pages in Huoye."
+    }
+  ]
+}

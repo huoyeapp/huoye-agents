@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <title>Huoye — a page coming to life</title>
+  <path d="M12 14a4 4 0 0 1 4-4h21v29a15 15 0 0 1-15 15H12V14Z" fill="#E76543"/>
+  <path d="M27 24 47 9a3 3 0 0 1 4.8 2.4V34a20 20 0 0 1-20 20H22c7-4 10-10 10-17V24h-5Z" fill="#F59A76"/>
+  <path d="M22 54c7-4 10-10 10-17V24h5v15a15 15 0 0 1-15 15Z" fill="#BE4931"/>
+</svg>

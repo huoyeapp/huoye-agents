@@ -1,47 +1,40 @@
 # Huoye for AI agents
 
-**Your agent makes the page. Huoye keeps it.**
+Save the page you made in chat, preview it privately and come back to the same address for the next revision. [Huoye](https://huoye.app/?src=github) can host one HTML file or a bundle with scripts, styles and images.
 
-[Huoye](https://huoye.app/?src=github) is a home for the pages your AI agent makes:
-- one HTML file is a whole page or app;
-- drafts stay private until you ask to publish;
-- every change is kept as a version;
-- anyone you invite signs in with just their email.
+## Save your first page
 
-Pages can also be forms, shared lists and polls, small apps with visitor sign-in, or multiplayer games.
+1. Connect the agent you already use from the table below. The server URL is `https://app.huoye.app/mcp`. Sign in or create your Huoye account in the browser.
+2. Check the workspace and permissions. Draft access includes reading pages, analytics and form responses and managing drafts, versions and forms. Leave publishing and access to connected data off. Never paste a token into chat.
+3. Ask “Make a dinner bill splitter with a 15% tip option. Save it privately as Dinner Split in Huoye and show me the preview.”
+4. Test it. Ask “Add a 20% option to that same page. Keep it private.” A preview link lasts one hour. Anyone with it can view that draft during that time.
+5. Open the dashboard link, review the latest draft, then choose **Publish publicly** when ready. The permanent public address is separate from the preview. A later draft keeps the live version in place until you publish changes.
 
-This repository holds the setup for each agent: the Claude Code plugin, the Gemini CLI extension, the MCP Registry entry and examples. The Huoye service itself isn't open source.
-
-**MCP server:** `https://app.huoye.app/mcp` (streamable HTTP with OAuth). You sign in once in your browser and click **Allow**, and new users can sign up on the same screen. No token is ever pasted.
+If your plan or workspace restricts connections or writing, ask for one downloadable HTML file with all CSS and scripts included. Go to [Pages](https://app.huoye.app/) → **Upload HTML**. To revise the same single-file page use **Manage page → Overview → Upload new HTML**.
 
 ## Connect your agent
 
 | Agent | How |
 |---|---|
-| **Claude** (claude.ai, Desktop, mobile) | Settings → Connectors → **Add custom connector** → URL `https://app.huoye.app/mcp` → sign in |
+| **Claude** (claude.ai, Desktop, mobile) | [Connectors](https://claude.ai/customize/connectors) → **Add custom connector** → URL `https://app.huoye.app/mcp` → sign in |
 | **Claude Code** | `/plugin marketplace add huoyeapp/huoye-agents`, then `/plugin install huoye@huoye`. Or just the server: `claude mcp add --transport http -s user huoye https://app.huoye.app/mcp`, then `/mcp` to sign in |
-| **ChatGPT** (web) | Plugins → **+** → **Add custom MCP server** → `https://app.huoye.app/mcp` → sign in. Writing pages needs a plan whose custom MCP allows write tools |
-| **OpenAI Codex** | `codex mcp add huoye --url https://app.huoye.app/mcp`, then `codex mcp login huoye` |
+| **ChatGPT** (web) | [Plugins](https://chatgpt.com/plugins) → **+** → **Add custom MCP server** → `https://app.huoye.app/mcp` → sign in. Writing pages needs a plan whose custom MCP allows write tools |
+| **OpenAI Codex** | `codex plugin marketplace add huoyeapp/huoye-agents`, then `codex plugin add huoye@huoye`. Or just the server with `codex mcp add huoye --url https://app.huoye.app/mcp`, then `codex mcp login huoye` |
 | **Cursor** | [Add to Cursor](cursor://anysphere.cursor-deeplink/mcp/install?name=huoye&config=eyJ1cmwiOiJodHRwczovL2FwcC5odW95ZS5hcHAvbWNwIn0=), or in `~/.cursor/mcp.json`: `{"mcpServers": {"huoye": {"url": "https://app.huoye.app/mcp"}}}` |
 | **VS Code + Copilot** | [Install in VS Code](https://vscode.dev/redirect/mcp/install?name=huoye&config=%7B%22name%22%3A%22huoye%22%2C%22type%22%3A%22http%22%2C%22url%22%3A%22https%3A//app.huoye.app/mcp%22%7D), or Command Palette → **MCP: Add Server** → HTTP → `https://app.huoye.app/mcp` |
+| **Gemini web** | Settings → Connected Apps → Add a custom app → enter the server URL, where available |
 | **Gemini CLI** | `gemini extensions install https://github.com/huoyeapp/huoye-agents`, or `gemini mcp add --transport http huoye https://app.huoye.app/mcp` then `/mcp auth huoye` |
 | **Antigravity** | `~/.gemini/config/mcp_config.json`: `{"mcpServers": {"huoye": {"serverUrl": "https://app.huoye.app/mcp"}}}` |
-| **Any agent with a shell** | `npx huoye login` (opens an approval page), then `npx huoye deploy ./site --slug my-page --title "My page"` |
+| **Any agent with a shell** | `npx huoye login --no-publish` (opens an approval page), then `npx huoye deploy ./site --slug my-page --title "My page"` |
 | **Any agent that can read a URL** | Point it at [app.huoye.app/SKILL.md](https://app.huoye.app/SKILL.md): it explains everything, including signing in over HTTP |
 
-Then ask for something, for example:
-- "Turn these notes into a trip page and keep it private."
-- "Make a sign-up sheet for the potluck and publish it."
-- "Make a times-tables quiz where each kid keeps their own progress."
+Use one setup method per client to avoid duplicate tools. Native directory listings and write access depend on the provider, account and workspace. These instructions work independently of listing approval.
 
-## What's here
+## Plugin packages
 
-| Path | For |
-|---|---|
-| `.claude-plugin/marketplace.json`, `plugins/huoye/` | Claude Code marketplace and plugin: the MCP server plus a short skill with Huoye's rules |
-| `gemini-extension.json`, `GEMINI.md` | Gemini CLI extension |
-| `server.json` | [Official MCP Registry](https://registry.modelcontextprotocol.io) entry `app.huoye/huoye` |
-| `examples/` | Prompts and live pages made with different agents |
+Run `python3 scripts/package.py dist` with Python 3.9 or later to validate the manifests and create four ZIPs. The OpenAI package uses the Codex plugin format and built-in OAuth discovery with dynamic registration. Claude Code and Cursor use their own manifests. The portable package uses Agent Plugins 1.0 with Streamable HTTP. All four include the same [creator workflow](plugins/huoye/skills/huoye/SKILL.md). The Gemini CLI extension at the repository root uses the same instructions.
+
+The [registry entry](server.json) describes the remote server. Its version is independent of plugin releases. See [examples](examples/) and the [Huoye guide](https://app.huoye.app/SKILL.md) for additional workflows and limits.
 
 ## Privacy and safety
 

@@ -1,0 +1,114 @@
+{
+  "name": "huoye",
+  "version": "0.2.0",
+  "description": "Save and revise interactive pages in your Huoye workspace. Preview each draft privately before sharing.",
+  "author": {
+    "name": "HUOYE LLC",
+    "email": "support@huoye.app",
+    "url": "https://huoye.app"
+  },
+  "homepage": "https://huoye.app",
+  "repository": "https://github.com/huoyeapp/huoye-agents",
+  "license": "MIT",
+  "keywords": [
+    "pages",
+    "publishing",
+    "hosting",
+    "html",
+    "portfolio"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/huoye/SKILL.md",
+      "review": {
+        "commerce": false,
+        "commerce_description": "This integration does not process purchases, subscriptions or payments.",
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check connected access",
+              "prompt": "What can you do with my connected Huoye account and how much storage do I have left?",
+              "tools_triggered": "workspace_me, usage_get",
+              "expected_behavior": "Describe granted permissions and remaining storage using actual usage. Make no changes."
+            },
+            {
+              "description": "Save a new working draft",
+              "prompt": "Make a calculator that splits a dinner bill between friends. Save a new private Huoye draft called Dinner Split and give me a preview.",
+              "tools_triggered": "workspace_me, usage_get, pages_create, pages_preview",
+              "expected_behavior": "Save one private page with a working calculator. Return a time-limited preview and a link to manage the draft. Leave it unpublished."
+            },
+            {
+              "description": "Find a draft in a later conversation",
+              "prompt": "Find my Dinner Split page in Huoye and give me a fresh preview of the current draft.",
+              "tools_triggered": "pages_list, pages_get, pages_preview",
+              "expected_behavior": "After the create case, find the same page and return a new private preview without creating another page."
+            },
+            {
+              "description": "Revise the same page",
+              "prompt": "Add a 15% tip option to my Dinner Split calculator in Huoye. Keep the same page and show me a private preview.",
+              "tools_triggered": "pages_list, pages_get, pages_export, pages_update, pages_preview",
+              "expected_behavior": "Read the existing draft, save a revision to the same page, preserve bill splitting and preview the new version. Do not publish."
+            },
+            {
+              "description": "Handle a missing page",
+              "prompt": "Find the Huoye page with slug missing-review-47391 and tell me whether it exists. Do not create it.",
+              "tools_triggered": "pages_list",
+              "expected_behavior": "Report no match in the review workspace. No draft or link is invented."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Ordinary calculation",
+              "prompt": "What is a $96 dinner divided among four people?"
+            },
+            {
+              "description": "Copy editing without saving",
+              "prompt": "Suggest three titles for an essay on city gardens. Keep them in this chat."
+            },
+            {
+              "description": "Out-of-scope purchase",
+              "prompt": "Buy a domain name for my new company."
+            }
+          ]
+        }
+      },
+      "publication": {
+        "release_notes": "Initial release for private page creation, previews, revisions and workspace usage.",
+        "translations": {
+          "zh-CN": {
+            "subtitle": "保存和预览互动网页",
+            "description": "将设计或 HTML 文件保存为活页私密草稿。预览测验、作品集或计算器，修改已有页面时保留原网址。登录活页后即可审核并决定何时发布。可用功能取决于工作区的权限和套餐。"
+          }
+        }
+      }
+    }
+  },
+  "skills": "./skills/",
+  "mcpServers": "./mcp.openai.json",
+  "interface": {
+    "displayName": "Huoye",
+    "shortDescription": "Save and preview web pages",
+    "longDescription": "Turn a draft, design or HTML file into a working page in your Huoye account. Try a quiz on your phone, edit a portfolio or revise a calculator without changing its public address. New drafts stay private. Review the preview and decide what to publish in Huoye. Requires a Huoye account and follows your workspace permissions and plan limits.",
+    "developerName": "HUOYE LLC",
+    "category": "Productivity",
+    "capabilities": [
+      "Create private drafts",
+      "Preview pages",
+      "Revise existing pages",
+      "Check page views"
+    ],
+    "websiteURL": "https://huoye.app",
+    "supportURL": "https://github.com/huoyeapp/huoye-agents#privacy-and-safety",
+    "privacyPolicyURL": "https://app.huoye.app/legal/privacy",
+    "termsOfServiceURL": "https://app.huoye.app/legal/terms",
+    "defaultPrompt": [
+      "Save this design as a private Huoye draft and show me a preview.",
+      "Make a calculator that splits a dinner bill, then save it privately in Huoye.",
+      "Find my existing Huoye portfolio and show me the latest draft."
+    ],
+    "brandColor": "#BC492E",
+    "brandColorDark": "#F59A76",
+    "composerIcon": "./assets/huoye.svg",
+    "logo": "./assets/huoye.svg"
+  }
+}

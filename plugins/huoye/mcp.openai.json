@@ -1,0 +1,25 @@
+{
+  "mcpServers": {
+    "huoye": {
+      "url": "https://app.huoye.app/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://app.huoye.app/oauth/authorize",
+            "tokenUrl": "https://app.huoye.app/oauth/token",
+            "registrationUrl": "https://app.huoye.app/oauth/register",
+            "client": {
+              "mode": "dcr"
+            },
+            "resource": "https://app.huoye.app/mcp",
+            "defaultScopes": [
+              "pages:read",
+              "pages:write"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

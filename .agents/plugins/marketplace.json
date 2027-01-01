@@ -1,0 +1,12 @@
+{
+  "name": "huoye",
+  "interface": { "displayName": "Huoye" },
+  "plugins": [
+    {
+      "name": "huoye",
+      "source": { "source": "local", "path": "./plugins/huoye" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Productivity"
+    }
+  ]
+}

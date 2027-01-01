@@ -1,7 +1,7 @@
 {
   "name": "huoye",
-  "version": "0.1.1",
-  "description": "Make, update and share pages in your Huoye workspace. Drafts stay private until you ask to publish.",
+  "version": "0.2.0",
+  "description": "Save interactive pages as private drafts, preview them and revise the same page in Huoye.",
   "mcpServers": {
     "huoye": {
       "httpUrl": "https://app.huoye.app/mcp"

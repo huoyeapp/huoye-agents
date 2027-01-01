@@ -1,0 +1,14 @@
+{
+  "name": "huoye",
+  "displayName": "Huoye",
+  "version": "0.2.0",
+  "description": "Save a page in Huoye, test a private preview and revise it at the same address.",
+  "author": { "name": "HUOYE LLC", "email": "support@huoye.app" },
+  "homepage": "https://huoye.app",
+  "repository": "https://github.com/huoyeapp/huoye-agents",
+  "license": "MIT",
+  "category": "integrations",
+  "logo": "assets/huoye.svg",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/"
+}
